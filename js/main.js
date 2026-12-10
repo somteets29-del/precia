@@ -761,8 +761,8 @@ function updateLightboxContent() {
 
   if (project.pdfUrl && imgContainer) {
     if (imgEl) imgEl.style.display = "none";
-    if (prevBtn) prevBtn.style.visibility = "hidden";
-    if (nextBtn) nextBtn.style.visibility = "hidden";
+    if (prevBtn) prevBtn.style.display = "none";
+    if (nextBtn) nextBtn.style.display = "none";
     if (counterEl) counterEl.textContent = "5-Page Strategy Document (PDF)";
     if (dotsEl) {
       dotsEl.innerHTML = `<a href="${project.pdfUrl}" target="_blank" rel="noopener" class="lightbox-pdf-open-link">Open Full PDF &#8599;</a>`;
@@ -775,8 +775,8 @@ function updateLightboxContent() {
     imgContainer.appendChild(pdfWrap);
   } else {
     if (imgEl) imgEl.style.display = "block";
-    if (prevBtn) prevBtn.style.visibility = slides.length > 1 ? "visible" : "hidden";
-    if (nextBtn) nextBtn.style.visibility = slides.length > 1 ? "visible" : "hidden";
+    if (prevBtn) prevBtn.style.display = slides.length > 1 ? "flex" : "none";
+    if (nextBtn) nextBtn.style.display = slides.length > 1 ? "flex" : "none";
 
     if (imgEl && currentSlide.src) {
       imgEl.style.opacity = "0.5";
@@ -1293,6 +1293,7 @@ function initAmbientCanvas() {
  */
 function init3DTilt() {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (window.matchMedia("(pointer: coarse)").matches) return;
 
   const tiltElements = document.querySelectorAll("[data-tilt]");
   tiltElements.forEach(attachCardTilt);
@@ -1300,6 +1301,7 @@ function init3DTilt() {
 
 function attachCardTilt(el) {
   if (!el || el._hasTilt) return;
+  if (window.matchMedia("(pointer: coarse)").matches) return;
   el._hasTilt = true;
 
   // Insert specular glare sheen if not present
